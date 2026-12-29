@@ -1,5 +1,5 @@
 import Demo from './demo';
-import {ArrowUpRight, ChartNoAxesCombined, Route, ScanLine} from 'lucide-react';
+import {ArrowUpRight, ChartNoAxesCombined, Route, ClipboardCheck} from 'lucide-react';
 
 function Terrain(){
   function point(i:number,j:number){
@@ -22,17 +22,18 @@ function Terrain(){
 }
 export default function Page(){
   return <><header className="wrap flex items-center justify-between">
-    <div className="flex items-center gap-3 font-semibold text-2xl tracking-tight"><span className="logo" aria-hidden="true"><i/><i/><i/></span>Lead Daemon</div>
+    <div className="flex items-center gap-3 font-semibold text-2xl tracking-tight"><span className="logo" aria-hidden="true"><i/><i/><i/></span>Alderpath</div>
     <a className="flex items-center gap-2 text-sm" href="#demo">Request a demo <ArrowUpRight size={17}/></a>
   </header>
   <main><Terrain/><div className="wrap grid items-center hero">
-    <section><p className="eyebrow flex items-center gap-3"><span/>Pipeline intelligence</p>
-    <h1>See which ads<br/>drive <em>pipeline.</em></h1>
-    <p className="intro">Connect ad clicks to qualified leads. See which campaigns bring in customers and where your tracking breaks.</p>
-    <ul className="grid gap-4">{[[Route,'Trace every lead back to its source'],[ChartNoAxesCombined,'Compare campaigns by qualified pipeline'],[ScanLine,'Catch missing conversions early']].map(([Icon,label])=>{
-      const SymbolIcon=Icon as typeof Route;
-      return <li className="flex gap-3 items-center" key={String(label)}><SymbolIcon size={19}/>{String(label)}</li>
-    })}</ul></section>
+    <section><p className="eyebrow flex items-center gap-3"><span/>Procurement automation</p>
+    <h1>Keep purchases<br/>moving <em>forward.</em></h1>
+    <p className="intro">Alderpath gives finance and operations teams one place to review purchase requests, check budgets and issue purchase orders.</p>
+    <ul className="grid gap-4">
+      <li className="flex gap-3 items-center"><Route size={19}/>Route requests by department and amount</li>
+      <li className="flex gap-3 items-center"><ChartNoAxesCombined size={19}/>See remaining budget before you approve</li>
+      <li className="flex gap-3 items-center"><ClipboardCheck size={19}/>Turn approved requests into purchase orders</li>
+    </ul></section>
     <Demo/>
   </div></main></>
 }

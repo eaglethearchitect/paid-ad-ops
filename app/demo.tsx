@@ -21,10 +21,10 @@ export default function Demo(){
     }catch{setState('error')}
   }
   return <><article id="demo" aria-live="polite">
-    {state==='done'?<div className="grid gap-5"><CheckCircle2 size={44}/><h2>Test request accepted</h2><p>The server validated your details. This simulation didn’t save a lead or schedule a call.</p><button className="primary" onClick={()=>setState('idle')}>Try another request</button></div>:
+    {state==='done'?<div className="grid gap-5"><CheckCircle2 size={44}/><h2>Test request accepted</h2><p>The server validated your details. This simulation didn’t store your request or schedule a call.</p><button className="primary" onClick={()=>setState('idle')}>Try another request</button></div>:
     <form onSubmit={submit} method="post" action="/api/demo">
       <h2>Request a demo</h2>
-      <p>Explore the journey from click to customer.</p>
+      <p>See how a laptop request becomes an approved purchase order in Alderpath.</p>
       {([['name','Full name','Alex Morgan'],['email','Work email','alex@example.com'],['company','Company','Example Co.']] as const).map(([name,label,hint])=>
         <label key={name}>{label}<input name={name} type={name==='email'?'email':'text'} placeholder={hint} maxLength={120} required autoComplete="off" pattern={name==='email'?undefined:'.*\\S.*'}/></label>)}
       {state==='error'&&<p role="alert">Request failed. Check your details and try again.</p>}
