@@ -1,2 +1,12 @@
 
 .env.local
+.DS_Store
+node_modules/
+.next/
+.vercel/
+supabase/.temp/
+*.tsbuildinfo
+.env*
+!.env.example
+
+next-env.d.ts
