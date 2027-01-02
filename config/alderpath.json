@@ -1,0 +1,19 @@
+{
+  "publicHost":"paid-ad-ops-ashy.vercel.app",
+  "container":"GTM-NWRBHC9V",
+  "measurement":"G-B56VN7CQW2",
+  "slug":"alderpath",
+  "label":"Alderpath",
+  "platforms":{
+    "google":{"label":"Google Ads","click":"gclid","destination":"google_ads"},
+    "meta":{"label":"Meta Ads","click":"fbclid","destination":"meta_ads"},
+    "linkedin":{"label":"LinkedIn Ads","click":"li_fat_id","destination":"linkedin_ads"},
+    "bing":{"label":"Microsoft Ads","click":"msclkid","destination":"microsoft_ads"}
+  },
+  "stage":"marketingqualifiedlead",
+  "sourceField":"alderpath_first_source",
+  "submissionField":"alderpath_submission_id",
+  "pollSeconds":15,
+  "graceSeconds":45,
+  "maxNewPerHour":20
+}

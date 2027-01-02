@@ -1,6 +1,7 @@
+import cfg from '../config/alderpath.json';
 // Basic consent mode. No Google script request until the visitor opts in.
-const container = 'GTM-NWRBHC9V';
-const disable = 'ga-disable-G-B56VN7CQW2';
+const container = cfg.container;
+const disable = `ga-disable-${cfg.measurement}` as const;
 let loaded = false;
 
 function command(..._args: unknown[]) {
@@ -8,9 +9,8 @@ function command(..._args: unknown[]) {
 }
 
 export function setAnalytics(granted: boolean) {
-  if (location.hostname !== 'paid-ad-ops-ashy.vercel.app') return;
-  const flags = window as Window & { [disable]?: boolean };
-  flags[disable] = !granted;
+  if (location.hostname !== cfg.publicHost) return;
+  Reflect.set(window, disable, !granted);
   if (!loaded && !granted) return;
 
   const denied = {

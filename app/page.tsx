@@ -1,3 +1,4 @@
+import {connection} from 'next/server';
 import Demo from './demo';
 import {ArrowUpRight, ChartNoAxesCombined, Route, ClipboardCheck} from 'lucide-react';
 
@@ -20,7 +21,9 @@ function Terrain(){
     </g>
   </svg>
 }
-export default function Page(){
+export default async function Page(){
+  await connection();
+  const preview=process.env.VERCEL==='1'&&process.env.VERCEL_ENV==='preview';
   return <><header className="wrap flex items-center justify-between">
     <div className="flex items-center gap-3 font-semibold text-2xl tracking-tight"><span className="logo" aria-hidden="true"><i/><i/><i/></span>Alderpath</div>
     <a className="flex items-center gap-2 text-sm" href="#demo">Request a demo <ArrowUpRight size={17}/></a>
@@ -34,6 +37,6 @@ export default function Page(){
       <li className="flex gap-3 items-center"><ChartNoAxesCombined size={19}/>See remaining budget before you approve</li>
       <li className="flex gap-3 items-center"><ClipboardCheck size={19}/>Turn approved requests into purchase orders</li>
     </ul></section>
-    <Demo/>
+    <Demo connected={(preview||process.env.NODE_ENV==='development') && process.env.ALDERPATH_INTAKE==='connected'} rehearsal={process.env.NODE_ENV==='development' && process.env.ALDERPATH_INTAKE==='fixture'}/>
   </div></main></>
 }

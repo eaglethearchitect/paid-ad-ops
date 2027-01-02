@@ -39,11 +39,19 @@ export function readChoice(store: Store, now = Date.now()): Choice | '' {
   return '';
 }
 
-export function saveChoice(store: Store, choice: Choice, page: () => [URL, string], now = Date.now()) {
-  if (choice === 'granted' && readChoice(store, now) === 'granted') return;
+export function metaAllowed(store: Store, now = Date.now()) {
+  return !!readChoice(store, now) && JSON.parse(store.getItem(preferenceKey) || '{}')?.meta === true;
+}
+
+export function saveChoice(store: Store, choice: Choice, page: () => [URL, string], now = Date.now(), meta = false) {
+  if (choice === 'granted' && readChoice(store, now) === 'granted') {
+    const previous = JSON.parse(store.getItem(preferenceKey)!);
+    store.setItem(preferenceKey, JSON.stringify({...previous, meta}));
+    return;
+  }
   if (choice === 'denied') store.removeItem(preferenceKey);
   store.setItem(preferenceKey, JSON.stringify({
-    choice, expires: now + lifetime,
+    choice, meta, expires: now + lifetime,
     first_touch: choice === 'granted' ? firstTouch(...page(), now) : undefined
   }));
 }

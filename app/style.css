@@ -23,8 +23,8 @@ article{background:#fbfbf5;color:#092f2b;border-radius:23px;padding:clamp(26px,3
 h2{font-size:34px;line-height:1.15;letter-spacing:-1.4px;font-weight:600}
 article p{margin:10px 0 26px;color:#52645e;font-size:15px}
 label{font-weight:600;font-size:14px;display:block;margin:17px 0}
-input{display:block;width:100%;font-weight:400;margin-top:7px;border:1px solid #cdd5ce;border-radius:8px;padding:13px 15px;background:white;font-size:16px}
-input:focus{outline:2px solid #167961}
+input,select{display:block;width:100%;font-weight:400;margin-top:7px;border:1px solid #cdd5ce;border-radius:8px;padding:13px 15px;background:white;font-size:16px}
+input:focus,select:focus{outline:2px solid #167961}
 button{cursor:pointer}
 .primary{display:flex;align-items:center;justify-content:center;gap:12px;background:#0b5145;color:white;font-weight:600;border-radius:9px;width:100%;padding:16px;margin:24px 0 15px}
 .primary:hover{background:#116b59}
@@ -42,3 +42,13 @@ footer{isolation:isolate}
 @media(max-width:780px){.terrain{mask-image:linear-gradient(transparent,black 45%)}}
 
 li svg{flex-shrink:0}
+
+footer label{margin:5px 0;font-weight:400}
+footer input[type=checkbox]{display:inline-block;width:16px;height:16px;margin:0 5px 0 0;vertical-align:middle;accent-color:#c5ff84}
+footer:has(fieldset){position:relative}
+.drill{padding:18px;border-radius:14px;background:#e9f2e8;border:1px solid #d2e4d2}
+.drill label{margin:0;font-size:17px}
+.drill small{display:block;margin-top:10px}
+.drill .primary{margin:14px 0 0;padding:13px}
+.drill [role]{margin-top:12px;font-size:14px;font-weight:600}
+article button:disabled{opacity:.65;cursor:wait}
