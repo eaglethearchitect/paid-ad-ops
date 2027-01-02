@@ -18,21 +18,23 @@ const running=new Set<string>();
 const hits=new Map<string,number>();
 export async function connected(request:Request,b:Record<string,unknown>,transport=fetch){
  const fail=(status=403)=>Response.json({accepted:false},{status});
- const key=process.env.ALDERPATH_WEBHOOK_TEST_KEY,host=request.headers.get('host');
+ const host=request.headers.get('host');
+ const hosted=host===cfg.publicHost;
+ const key=hosted?request.headers.get('cookie')?.match(/(?:^|; *)__Host-alderpath=([-_A-Za-z0-9]{32})(?:;|$)/)?.[1]:process.env.ALDERPATH_WEBHOOK_TEST_KEY;
  const local=process.env.NODE_ENV==='development'&&host==='127.0.0.1:3276';
  const preview=process.env.VERCEL==='1'&&process.env.VERCEL_ENV==='preview'&&!!host&&
   [process.env.VERCEL_URL,process.env.VERCEL_BRANCH_URL].includes(host);
- if((!local&&!preview)||process.env.ALDERPATH_INTAKE!=='connected'||
- request.headers.get('origin')!==(preview?'https://':'http://')+host||
- !key||key.length<32||key===process.env.N8N_API_KEY||!process.env.N8N_BASE_URL)return fail();
- const base=new URL(process.env.N8N_BASE_URL);
+ if((!hosted&&((!local&&!preview)||process.env.ALDERPATH_INTAKE!=='connected'))||
+ request.headers.get('origin')!==(hosted||preview?'https://':'http://')+host||
+ !key||key.length<32||key===process.env.N8N_API_KEY||(!hosted&&!process.env.N8N_BASE_URL))return fail();
+ const base=new URL(hosted?'https://n8n-0qc3.onrender.com':process.env.N8N_BASE_URL);
  if(base.protocol!=='https:'||base.username||base.password)return fail();
  const id=b.id;
  if(typeof id!=='string'||!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(id))return fail(400);
  async function call(action:string,data:Record<string,unknown>){
-   const res=await transport(new URL('/webhook/'+cfg.slug+'-connected-'+action,base),{
+   const res=await transport(new URL('/webhook/'+cfg.slug+(hosted?'-operator-':'-connected-')+action,base),{
     method:'POST',redirect:'error',signal:AbortSignal.timeout(14000),
-    headers:{'Content-Type':'application/json','X-Alderpath-Test':key},
+    headers:{'Content-Type':'application/json',...(hosted?{Authorization:'Basic '+Buffer.from('operator:'+key).toString('base64')}:{'X-Alderpath-Test':key})},
     body:JSON.stringify({id,simulated:true,...data})});
    if(!res.ok)throw Error('Workflow unavailable');
    return res.json();
@@ -72,7 +74,7 @@ export async function connected(request:Request,b:Record<string,unknown>,transpo
   const r=await call('intake',{allowStore:true,analytics,source:analytics&&typeof b.source==="string"&&Object.hasOwn(cfg.platforms,b.source)?b.source:null,click:analytics&&b.click===true});
   if(r.id!==id||r.stored!==true||r.synced!==true)return fail(502);
   const expires=String(Date.now()+3600000);
-  const cookie='demo_'+id+'='+expires+'.'+receipt(host,id,expires,key)+'; HttpOnly; SameSite=Strict; Path=/api/demo; Max-Age=3600'+(preview?'; Secure':'');
+  const cookie='demo_'+id+'='+expires+'.'+receipt(host,id,expires,key)+'; HttpOnly; SameSite=Strict; Path=/api/demo; Max-Age=3600'+(hosted||preview?'; Secure':'');
   return Response.json({accepted:true,simulated:true,id,stored:true,synced:true},{headers:{'Set-Cookie':cookie,'Cache-Control':'no-store'}});
  }catch{return fail(502)}
 }

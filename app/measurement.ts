@@ -13,7 +13,7 @@ declare global {
 }
 
 // One instance per mounted page. A storage failure must never block the form.
-export function measurement() {
+export function measurement(internal=false) {
   let enabled = false;
   let viewed = false;
   let started = false;
@@ -36,7 +36,7 @@ export function measurement() {
     consent(granted: boolean) {
       if (!granted) generation++;
       enabled = granted;
-      setAnalytics(granted);
+      if(!internal)setAnalytics(granted);
       if (!viewed) viewed = push('page_view');
     },
     input() {

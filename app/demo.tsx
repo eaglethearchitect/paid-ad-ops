@@ -65,7 +65,7 @@ export default function Demo({rehearsal=false,connected=false}:{rehearsal?:boole
     return ()=>{stopped=true;window.clearTimeout(timer)};
   },[connected,state]);
   const [manualId,setManualId]=useState('');
-  const [tracker] = useState(measurement);
+  const [tracker] = useState(()=>measurement(connected));
   const [consent,setConsent]=useState('loading');
   const [analytics,setAnalytics]=useState(false);
   const [meta,setMeta]=useState(false);

@@ -1,3 +1,4 @@
+import cfg from '../../../config/alderpath.json';
 import {connected} from './connected';
 import {checkHandoff,rehearse,rehearsalId} from './handoff';
 import {previewLead,liveEnabled} from './meta';
@@ -7,7 +8,7 @@ export async function POST(request: Request) {
   if (!request.headers.get('content-type')?.startsWith('application/json')) return fail(415);
   if (Number(request.headers.get('content-length')) > 4096) return fail(413);
   const data = await request.json().catch(()=>null);
-  if(process.env.ALDERPATH_INTAKE==='connected' && data)return connected(request,data);
+  if((process.env.ALDERPATH_INTAKE==='connected'||(request.headers.get('host')===cfg.publicHost&&request.headers.get('cookie')?.includes('__Host-alderpath=')))&&data)return connected(request,data);
   if(data?.drill!==undefined)return fail(403);
   if (!data || !['name','company','email'].every(key => typeof data[key] === 'string' &&
       data[key].trim().length > 0 && data[key].length <= 120) ||
