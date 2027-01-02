@@ -6,7 +6,7 @@ export async function POST(request: Request) {
      !request.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded'))return fail();
   const pass=(await request.formData()).get('operator');
   if(typeof pass!=='string'||!/^[-_A-Za-z0-9]{32}$/.test(pass))return fail();
-  const res=await fetch('https://n8n-0qc3.onrender.com/webhook/alderpath-operator-session',{
+  const res=await fetch('https://n8n-0qc3.onrender.com/webhook/pmo-alderpath-operator-session',{
     method:'POST',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(15000),
     headers:{Authorization:'Basic '+Buffer.from('operator:'+pass).toString('base64')}
   });

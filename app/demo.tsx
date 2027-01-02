@@ -45,16 +45,15 @@ export default function Demo({rehearsal=false,connected=false}:{rehearsal?:boole
   useEffect(()=>{
     if(!connected||state!=='done')return;
     const id=requestId.current;
-    let stopped=false,open:string[]=[],timer:number;
+    let stopped=false,timer:number;
     const check=async()=>{
       try{
         const count=readChoice(localStorage)==='granted'?(window.dataLayer??[]).filter((x:any)=>x.event==='generate_lead'&&x.event_id===id).length:null;
         const signal=count===null?null:count>1?'duplicate':count===1;
         const response=await fetch('/api/demo',{method:'POST',headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({id,check:true,signal,open})});
+          body:JSON.stringify({id,check:true,signal})});
         const r=await response.json();
         if(!response.ok||r.id!==id)throw Error();
-        open=r.open;
         if(!stopped)setStatus((r.stage===cfg.stage?'Marketing qualified lead':'HubSpot · '+r.stage)+
           (r.decision==='simulated'?' · Offline conversion simulated. No upload.':r.decision==='lead'?'':' · '+r.decision)+
           (r.issue==='clear'?'':' · Review '+r.issue));

@@ -32,7 +32,7 @@ export async function connected(request:Request,b:Record<string,unknown>,transpo
  const id=b.id;
  if(typeof id!=='string'||!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(id))return fail(400);
  async function call(action:string,data:Record<string,unknown>){
-   const res=await transport(new URL('/webhook/'+cfg.slug+(hosted?'-operator-':'-connected-')+action,base),{
+   const res=await transport(new URL('/webhook/pmo-'+cfg.slug+(hosted?'-operator-':'-connected-')+action,base),{
     method:'POST',redirect:'error',signal:AbortSignal.timeout(14000),
     headers:{'Content-Type':'application/json',...(hosted?{Authorization:'Basic '+Buffer.from('operator:'+key).toString('base64')}:{'X-Alderpath-Test':key})},
     body:JSON.stringify({id,simulated:true,...data})});
@@ -52,19 +52,8 @@ export async function connected(request:Request,b:Record<string,unknown>,transpo
   if(b.check===true){
    const r=await call('status',{signal:b.signal==='duplicate'||typeof b.signal==='boolean'?b.signal:null});
    const rules=['mapping','missing_signal','duplicate','click'];
-   if(r.id!==id||r.upload_allowed!==false||!r.observations||!['clear',...rules].includes(r.issue))return fail(502);
-   const open=Array.isArray(b.open)?rules.filter(x=>(b.open as unknown[]).includes(x)):[];
-   if(r.issue!=='clear'){
-    await call('alert',{rule:r.issue,observations:r.observations});
-    if(!open.includes(r.issue))open.push(r.issue);
-   }else{
-    for(const rule of [...open]){
-     if(['missing_signal','duplicate'].includes(rule)&&r.signal!=='matched')continue;
-     await call('alert',{rule,observations:r.observations});
-     open.splice(open.indexOf(rule),1);
-    }
-   }
-   return Response.json({id,open,stage:r.stage,decision:r.decision,issue:r.issue,signal:r.signal,upload_allowed:false});
+   if(r.id!==id||r.upload_allowed!==false||!['clear',...rules].includes(r.issue))return fail(502);
+   return Response.json({id,stage:r.stage,decision:r.decision,issue:r.issue,signal:r.signal,upload_allowed:false});
   }
   if(b.allowStore!==true||b.name!=='Test Person'||b.email!=='test@example.invalid'||b.company!=='Example Co')return fail(400);
   for(const [k,time] of hits)if(Date.now()-time>3600000)hits.delete(k);
